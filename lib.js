@@ -40,7 +40,7 @@
     var row = [c[0]], steps = [];
     for (var i = 1; i < c.length; i++) {
       var carry = row[i - 1] * r;
-      steps.push({ bring: c[i], multiply: carry, sum: c[i] + carry });
+      steps.push({ bring: row[i - 1], multiply: carry, sum: c[i] + carry });
       row.push(c[i] + carry);
     }
     return { quotient: row.slice(0, -1), remainder: row[row.length - 1], steps: steps };
